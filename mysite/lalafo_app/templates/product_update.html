@@ -1,0 +1,147 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить объявление</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* 🌈 Фон страницы */
+        body {
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7, #81c784);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Poppins", "Segoe UI", sans-serif;
+            margin: 0;
+        }
+
+        /* 🧩 Контейнер формы */
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px 45px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 0.8s ease;
+        }
+
+        /* 🏷️ Заголовок */
+        h2 {
+            text-align: center;
+            font-weight: 700;
+            color: #2e7d32;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        /* 📋 Элементы формы */
+        form p {
+            margin-bottom: 18px;
+        }
+
+        input, select, textarea {
+            border-radius: 10px !important;
+            border: 1px solid #cfd8dc !important;
+            padding: 10px 14px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #66bb6a !important;
+            box-shadow: 0 0 0 4px rgba(102, 187, 106, 0.2);
+            outline: none;
+        }
+
+        /* ✅ Кнопка "Изменить */
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #66bb6a, #43a047);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(67, 160, 71, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #57a85a, #2e7d32);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(67, 160, 71, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ⬅️ Кнопка "Назад" */
+        .back-container {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            color: #2e7d32;
+            text-decoration: none;
+            border: 2px solid #2e7d32;
+            border-radius: 12px;
+            padding: 10px 28px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #2e7d32;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        /* ✨ Анимация появления формы */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 📱 Адаптивность */
+        @media (max-width: 576px) {
+            .form-container {
+                padding: 25px 20px;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h2>Добавить объявление</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit" class="submit-btn">✅ Добавить</button>
+        </form>
+
+        <div class="back-container">
+            <a href="{% url 'product_list' %}" class="back-btn">← Назад к списку</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
